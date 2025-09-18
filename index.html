@@ -1,0 +1,1841 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Loja Online - E-Commerce Profissional</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet"/>
+<link href="style.css" rel="stylesheet"/></head>
+<body class="bg-gray-50">
+<!-- Header -->
+<header class="bg-blue-600 text-white sticky top-0 z-50 shadow-lg">
+<div class="container mx-auto px-4 py-3">
+<div class="flex justify-between items-center">
+<div class="flex items-center space-x-3">
+<div class="w-8 h-8 flex items-center justify-center" id="headerLogo">
+<i class="fas fa-store text-2xl"></i>
+</div>
+<h1 class="text-xl font-bold" id="headerStoreName">Loja Online</h1>
+</div>
+<div class="flex items-center space-x-2 sm:space-x-4">
+<!-- Busca -->
+<div class="relative hidden md:block">
+<input class="bg-white/20 text-white placeholder-white/70 px-4 py-2 rounded-full w-48 lg:w-64 focus:outline-none focus:bg-white/30" id="searchInput" placeholder="Buscar produtos..." type="text"/>
+<i class="fas fa-search absolute right-3 top-3 text-white/70"></i>
+</div>
+<!-- Carrinho -->
+<button class="relative p-2 hover:bg-white/20 rounded-full smooth-transition min-w-[44px] min-h-[44px] flex items-center justify-center" id="cartBtn">
+<i class="fas fa-shopping-cart text-lg sm:text-xl"></i>
+<span class="cart-badge absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center hidden" id="cartCount">0</span>
+</button>
+<!-- Acesso Admin -->
+<button class="bg-yellow-500/80 backdrop-blur-sm hover:bg-yellow-500 border border-yellow-400/30 px-2 sm:px-3 py-2 rounded-lg text-xs sm:text-sm font-medium smooth-transition shadow-lg hover:shadow-xl transform hover:scale-105 min-w-[44px] min-h-[44px] flex items-center justify-center hidden" id="adminBtn">
+<i class="fas fa-cog mr-0 sm:mr-1"></i>
+<span class="hidden sm:inline">Admin</span>
+</button>
+</div>
+</div>
+<!-- Busca Mobile -->
+<div class="md:hidden mt-4">
+<div class="relative">
+<input class="bg-white/20 text-white placeholder-white/70 px-4 py-2 rounded-full w-full focus:outline-none focus:bg-white/30" id="mobileSearchInput" placeholder="Buscar produtos..." type="text"/>
+<i class="fas fa-search absolute right-3 top-3 text-white/70"></i>
+</div>
+</div>
+</div>
+</header>
+<!-- Banner Carrossel -->
+<section class="relative overflow-hidden">
+<div class="flex transition-transform duration-500 ease-in-out" id="bannerCarousel">
+<!-- Banners serão carregados aqui -->
+</div>
+<!-- Controles do Carrossel -->
+<button class="absolute left-4 top-1/2 transform -translate-y-1/2 bg-black/50 text-white p-3 rounded-full hover:bg-black/70 transition-all z-10" id="prevBanner">
+<i class="fas fa-chevron-left"></i>
+</button>
+<button class="absolute right-4 top-1/2 transform -translate-y-1/2 bg-black/50 text-white p-3 rounded-full hover:bg-black/70 transition-all z-10" id="nextBanner">
+<i class="fas fa-chevron-right"></i>
+</button>
+<!-- Indicadores -->
+<div class="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-2" id="bannerIndicators">
+<!-- Indicadores serão carregados aqui -->
+</div>
+</section>
+<!-- Filtros -->
+<section class="container mx-auto px-4 py-6 sm:py-8">
+<div class="flex flex-wrap justify-center gap-2 sm:gap-4 mb-6 sm:mb-8">
+<button class="category-btn bg-blue-600 text-white px-4 sm:px-6 py-2 sm:py-3 rounded-full hover:bg-blue-700 smooth-transition text-sm sm:text-base min-h-[44px] flex items-center justify-center" data-category="all">
+<i class="fas fa-th-large mr-1 sm:mr-2"></i>
+<span class="whitespace-nowrap">Todos os Produtos</span>
+</button>
+</div>
+</section>
+<!-- Produtos em Destaque -->
+<section class="container mx-auto px-4 pb-8">
+<div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+<h3 class="text-xl sm:text-2xl font-bold">🌟 Produtos em Destaque</h3>
+<div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-4 w-full sm:w-auto">
+<select class="border border-gray-300 rounded-lg px-3 py-2 text-sm min-h-[44px]" id="sortSelect">
+<option value="name">Nome A-Z</option>
+<option value="price-low">Menor Preço</option>
+<option value="price-high">Maior Preço</option>
+</select>
+<button class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 text-sm min-h-[44px] whitespace-nowrap" id="viewAllProducts">
+                    Ver Todos
+                </button>
+</div>
+</div>
+<!-- Carrossel de Produtos em Destaque -->
+<div class="relative">
+<div class="overflow-hidden" id="featuredProductsCarousel">
+<div class="flex transition-transform duration-500 ease-in-out" id="featuredProductsSlider">
+<!-- Produtos em destaque serão carregados aqui -->
+</div>
+</div>
+<!-- Controles do Carrossel -->
+<button class="absolute left-0 top-1/2 transform -translate-y-1/2 bg-white shadow-lg p-3 rounded-full hover:bg-gray-50 transition-all z-10" id="prevFeaturedProduct">
+<i class="fas fa-chevron-left text-gray-600"></i>
+</button>
+<button class="absolute right-0 top-1/2 transform -translate-y-1/2 bg-white shadow-lg p-3 rounded-full hover:bg-gray-50 transition-all z-10" id="nextFeaturedProduct">
+<i class="fas fa-chevron-right text-gray-600"></i>
+</button>
+</div>
+</section>
+<!-- Produtos em Oferta -->
+<section class="container mx-auto px-4 pb-8">
+<div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+<h3 class="text-xl sm:text-2xl font-bold">🔥 Produtos em Oferta</h3>
+<button class="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 text-sm min-h-[44px] whitespace-nowrap" id="viewAllOffers">
+                Ver Todas as Ofertas
+            </button>
+</div>
+<!-- Carrossel de Produtos em Oferta -->
+<div class="relative">
+<div class="overflow-hidden" id="offersProductsCarousel">
+<div class="flex transition-transform duration-500 ease-in-out" id="offersProductsSlider">
+<!-- Produtos em oferta serão carregados aqui -->
+</div>
+</div>
+<!-- Controles do Carrossel -->
+<button class="absolute left-0 top-1/2 transform -translate-y-1/2 bg-white shadow-lg p-3 rounded-full hover:bg-gray-50 transition-all z-10" id="prevOfferProduct">
+<i class="fas fa-chevron-left text-gray-600"></i>
+</button>
+<button class="absolute right-0 top-1/2 transform -translate-y-1/2 bg-white shadow-lg p-3 rounded-full hover:bg-gray-50 transition-all z-10" id="nextOfferProduct">
+<i class="fas fa-chevron-right text-gray-600"></i>
+</button>
+</div>
+</section>
+<!-- Todos os Produtos -->
+<section class="container mx-auto px-4 pb-12">
+<div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+<h3 class="text-xl sm:text-2xl font-bold">📦 Todos os Produtos</h3>
+<button class="bg-gray-600 text-white px-4 py-2 rounded-lg hover:bg-gray-700 text-sm min-h-[44px] whitespace-nowrap" id="toggleProductView">
+<i class="fas fa-th mr-1 sm:mr-2"></i>Ver em Grade
+            </button>
+</div>
+<!-- Carrossel de Todos os Produtos -->
+<div class="relative">
+<div class="overflow-hidden" id="productsCarousel">
+<div class="flex transition-transform duration-500 ease-in-out" id="productsSlider">
+<!-- Produtos serão carregados aqui -->
+</div>
+</div>
+<!-- Controles do Carrossel de Produtos -->
+<button class="absolute left-0 top-1/2 transform -translate-y-1/2 bg-white shadow-lg p-3 rounded-full hover:bg-gray-50 transition-all z-10" id="prevProduct">
+<i class="fas fa-chevron-left text-gray-600"></i>
+</button>
+<button class="absolute right-0 top-1/2 transform -translate-y-1/2 bg-white shadow-lg p-3 rounded-full hover:bg-gray-50 transition-all z-10" id="nextProduct">
+<i class="fas fa-chevron-right text-gray-600"></i>
+</button>
+</div>
+<!-- Grid de Produtos (oculto por padrão) -->
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 hidden" id="productsGrid">
+<!-- Produtos em grid serão carregados aqui -->
+</div>
+<div class="text-center py-12 hidden" id="noProducts">
+<i class="fas fa-box-open text-6xl text-gray-400 mb-4"></i>
+<p class="text-gray-500 text-lg">Nenhum produto encontrado</p>
+</div>
+</section>
+<!-- Modal do Carrinho -->
+<div class="fixed inset-0 bg-black/50 modal-overlay hidden z-50" id="cartModal">
+<div class="flex items-center justify-center min-h-screen p-4">
+<div class="bg-white rounded-lg max-w-md w-full max-h-[90vh] overflow-y-auto">
+<div class="p-4 border-b">
+<div class="flex justify-between items-center">
+<h3 class="text-lg font-bold">Carrinho de Compras</h3>
+<button class="text-gray-500 hover:text-gray-700" id="closeCartModal">
+<i class="fas fa-times text-xl"></i>
+</button>
+</div>
+</div>
+<div class="p-4 min-h-[200px]" id="cartItems">
+<!-- Itens do carrinho -->
+</div>
+<div class="p-4 border-t">
+<div class="flex justify-between font-bold text-lg mb-4">
+<span>Total:</span>
+<span id="cartTotal">R$ 0,00</span>
+</div>
+<button class="w-full bg-green-600 text-white py-3 rounded-lg font-medium hover:bg-green-700 smooth-transition" id="checkoutBtn">
+<i class="fab fa-whatsapp mr-2"></i>
+                        Finalizar Pedido
+                    </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Modal de Checkout -->
+<div class="fixed inset-0 bg-black/50 modal-overlay hidden z-50" id="checkoutModal">
+<div class="flex items-center justify-center min-h-screen p-4">
+<div class="bg-white rounded-lg max-w-md w-full max-h-[90vh] overflow-y-auto">
+<div class="p-4 border-b">
+<div class="flex justify-between items-center">
+<h3 class="text-lg font-bold">Finalizar Pedido</h3>
+<button class="text-gray-500 hover:text-gray-700" id="closeCheckoutModal">
+<i class="fas fa-times text-xl"></i>
+</button>
+</div>
+</div>
+<form class="p-4 space-y-4" id="checkoutForm">
+<div>
+<label class="block text-sm font-medium mb-1">Nome Completo *</label>
+<input class="w-full border border-gray-300 rounded-lg px-3 py-2" id="customerName" required="" type="text"/>
+</div>
+<div>
+<label class="block text-sm font-medium mb-1">WhatsApp *</label>
+<input class="w-full border border-gray-300 rounded-lg px-3 py-2" id="customerPhone" placeholder="(11) 99999-9999" required="" type="tel"/>
+</div>
+<div>
+<label class="block text-sm font-medium mb-1">Endereço de Entrega *</label>
+<textarea class="w-full border border-gray-300 rounded-lg px-3 py-2" id="customerAddress" placeholder="Rua, número, bairro, cidade, CEP" required="" rows="3"></textarea>
+</div>
+<!-- Cupom de Desconto -->
+<div id="customerCouponSection">
+<label class="block text-sm font-medium mb-1">Cupom de Desconto</label>
+<div class="flex gap-2">
+<input class="flex-1 border border-gray-300 rounded-lg px-3 py-2" id="customerCouponCode" placeholder="Digite o código do cupom" type="text"/>
+<button class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700" id="applyCustomerCoupon" type="button">
+                                Aplicar
+                            </button>
+</div>
+<div class="hidden mt-2 p-2 bg-green-100 text-green-800 rounded text-sm" id="customerAppliedCoupon">
+<!-- Cupom aplicado aparecerá aqui -->
+</div>
+</div>
+<!-- Tipo de Entrega -->
+<div>
+<label class="block text-sm font-medium mb-2">Tipo de Entrega *</label>
+<div class="space-y-2">
+<label class="flex items-center">
+<input checked="" class="mr-2" name="customerDeliveryType" type="radio" value="delivery"/>
+<span class="text-sm">🚚 Delivery (+R$ <span id="customerDeliveryFeeDisplay">5,00</span>)</span>
+</label>
+<label class="flex items-center">
+<input class="mr-2" name="customerDeliveryType" type="radio" value="pickup"/>
+<span class="text-sm">🏪 Retirada na Loja (Grátis)</span>
+</label>
+</div>
+</div>
+<div>
+<label class="block text-sm font-medium mb-1">Forma de Pagamento *</label>
+<select class="w-full border border-gray-300 rounded-lg px-3 py-2" id="paymentMethod" required="">
+<option value="">Selecione...</option>
+<option value="pix">PIX</option>
+<option value="dinheiro">Dinheiro</option>
+<option value="cartao">Cartão</option>
+</select>
+</div>
+<div>
+<label class="block text-sm font-medium mb-1">Observações</label>
+<textarea class="w-full border border-gray-300 rounded-lg px-3 py-2" id="orderNotes" placeholder="Observações especiais..." rows="2"></textarea>
+</div>
+<div class="border-t pt-4">
+<div class="space-y-2 mb-4">
+<div class="flex justify-between text-sm">
+<span>Subtotal:</span>
+<span id="customerSubtotal">R$ 0,00</span>
+</div>
+<div class="flex justify-between text-sm" id="customerDiscountRow" style="display: none;">
+<span>Desconto:</span>
+<span class="text-green-600" id="customerDiscount">-R$ 0,00</span>
+</div>
+<div class="flex justify-between text-sm" id="customerDeliveryRow">
+<span>Entrega:</span>
+<span id="customerDeliveryFee">R$ 5,00</span>
+</div>
+<div class="flex justify-between font-bold text-lg border-t pt-2">
+<span>Total:</span>
+<span id="checkoutTotal">R$ 0,00</span>
+</div>
+</div>
+<button class="w-full bg-green-600 text-white py-3 rounded-lg font-medium hover:bg-green-700 smooth-transition" type="submit">
+<i class="fab fa-whatsapp mr-2"></i>
+                            Enviar Pedido via WhatsApp
+                        </button>
+</div>
+</form>
+</div>
+</div>
+</div>
+<!-- Modal de Login Admin -->
+<div class="fixed inset-0 bg-black/50 modal-overlay hidden z-50" id="adminLoginModal">
+<div class="flex items-center justify-center min-h-screen p-4">
+<div class="bg-white rounded-lg max-w-sm w-full">
+<div class="p-6">
+<h3 class="text-xl font-bold mb-4 text-center">Acesso Administrativo</h3>
+<form class="space-y-4" id="adminLoginForm">
+<div>
+<label class="block text-sm font-medium mb-1">Usuário</label>
+<input class="w-full border border-gray-300 rounded-lg px-3 py-2" id="adminUser" required="" type="text"/>
+</div>
+<div>
+<label class="block text-sm font-medium mb-1">Senha</label>
+<input class="w-full border border-gray-300 rounded-lg px-3 py-2" id="adminPassword" required="" type="password"/>
+</div>
+<button class="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700" type="submit">
+                            Entrar
+                        </button>
+<button class="w-full bg-gray-300 text-gray-700 py-2 rounded-lg hover:bg-gray-400" id="closeAdminLogin" type="button">
+                            Cancelar
+                        </button>
+</form>
+<div class="mt-4 p-3 bg-gray-100 rounded text-sm">
+<strong>Dados de teste:</strong><br/>
+                        Usuário: admin<br/>
+                        Senha: 123456
+                    </div>
+</div>
+</div>
+</div>
+</div>
+<!-- Painel Administrativo -->
+<div class="fixed inset-0 bg-white z-50 hidden" id="adminPanel">
+<div class="flex h-full">
+<!-- Sidebar -->
+<div class="w-64 bg-gray-800 text-white">
+<div class="p-4">
+<h2 class="text-xl font-bold">Painel Admin</h2>
+</div>
+<nav class="mt-8">
+<a class="admin-nav-item block px-4 py-3 hover:bg-gray-700 border-l-4 border-blue-500 bg-gray-700" data-section="dashboard" href="#">
+<i class="fas fa-chart-bar mr-3"></i>Dashboard
+                    </a>
+<a class="admin-nav-item block px-4 py-3 hover:bg-gray-700" data-section="products" href="#">
+<i class="fas fa-box mr-3"></i>Produtos
+                    </a>
+<a class="admin-nav-item block px-4 py-3 hover:bg-gray-700" data-section="categories" href="#">
+<i class="fas fa-tags mr-3"></i>Categorias
+                    </a>
+<a class="admin-nav-item block px-4 py-3 hover:bg-gray-700" data-section="banners" href="#">
+<i class="fas fa-images mr-3"></i>Banners
+                    </a>
+<a class="admin-nav-item block px-4 py-3 hover:bg-gray-700" data-section="orders" href="#">
+<i class="fas fa-shopping-cart mr-3"></i>Pedidos
+                    </a>
+<a class="admin-nav-item block px-4 py-3 hover:bg-gray-700" data-section="cart" href="#">
+<i class="fas fa-cash-register mr-3"></i>Carrinho Admin
+                    </a>
+<a class="admin-nav-item block px-4 py-3 hover:bg-gray-700" data-section="coupons" href="#">
+<i class="fas fa-ticket-alt mr-3"></i>Cupons
+                    </a>
+<a class="admin-nav-item block px-4 py-3 hover:bg-gray-700" data-section="reports" href="#">
+<i class="fas fa-chart-line mr-3"></i>Relatórios
+                    </a>
+<a class="admin-nav-item block px-4 py-3 hover:bg-gray-700" data-section="waiter" href="#">
+<i class="fas fa-concierge-bell mr-3"></i>Garçom Digital
+                    </a>
+<a class="admin-nav-item block px-4 py-3 hover:bg-gray-700" data-section="reservations" href="#">
+<i class="fas fa-calendar-alt mr-3"></i>Reservas
+                    </a>
+<a class="admin-nav-item block px-4 py-3 hover:bg-gray-700" data-section="settings" href="#">
+<i class="fas fa-cog mr-3"></i>Configurações
+                    </a>
+</nav>
+<div class="mt-8 p-4 border-t border-gray-700">
+<button class="w-full bg-red-600 hover:bg-red-700 px-4 py-2 rounded text-sm transition-colors" id="logoutAdmin">
+<i class="fas fa-sign-out-alt mr-2"></i>Sair
+                    </button>
+</div>
+</div>
+<!-- Conteúdo Principal -->
+<div class="flex-1 overflow-y-auto">
+<!-- Dashboard -->
+<div class="admin-section p-6" id="dashboardSection">
+<h1 class="text-2xl font-bold mb-6">Dashboard</h1>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+<div class="bg-blue-500 text-white p-6 rounded-lg">
+<div class="flex items-center justify-between">
+<div>
+<p class="text-blue-100">Total de Produtos</p>
+<p class="text-2xl font-bold" id="totalProducts">0</p>
+</div>
+<i class="fas fa-box text-3xl text-blue-200"></i>
+</div>
+</div>
+<div class="bg-green-500 text-white p-6 rounded-lg">
+<div class="flex items-center justify-between">
+<div>
+<p class="text-green-100">Pedidos Hoje</p>
+<p class="text-2xl font-bold" id="ordersToday">0</p>
+</div>
+<i class="fas fa-shopping-cart text-3xl text-green-200"></i>
+</div>
+</div>
+<div class="bg-yellow-500 text-white p-6 rounded-lg">
+<div class="flex items-center justify-between">
+<div>
+<p class="text-yellow-100">Vendas Hoje</p>
+<p class="text-2xl font-bold" id="salesToday">R$ 0</p>
+</div>
+<i class="fas fa-dollar-sign text-3xl text-yellow-200"></i>
+</div>
+</div>
+<div class="bg-purple-500 text-white p-6 rounded-lg">
+<div class="flex items-center justify-between">
+<div>
+<p class="text-purple-100">Produtos Ativos</p>
+<p class="text-2xl font-bold" id="activeProducts">0</p>
+</div>
+<i class="fas fa-check-circle text-3xl text-purple-200"></i>
+</div>
+</div>
+</div>
+<div class="bg-white rounded-lg shadow p-6">
+<h2 class="text-xl font-bold mb-4">Últimos Pedidos</h2>
+<div id="recentOrders">
+<p class="text-gray-500">Nenhum pedido encontrado</p>
+</div>
+</div>
+</div>
+<!-- Banners -->
+<div class="admin-section p-6 hidden" id="bannersSection">
+<div class="flex justify-between items-center mb-6">
+<h1 class="text-2xl font-bold">Gerenciar Banners</h1>
+<button class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700" id="addBannerBtn">
+<i class="fas fa-plus mr-2"></i>Adicionar Banner
+                        </button>
+</div>
+<div class="bg-white rounded-lg shadow overflow-hidden">
+<table class="w-full">
+<thead class="bg-gray-50">
+<tr>
+<th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Banner</th>
+<th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Título</th>
+<th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Ordem</th>
+<th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Status</th>
+<th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Ações</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-gray-200" id="bannersTableBody">
+<!-- Banners serão carregados aqui -->
+</tbody>
+</table>
+</div>
+</div>
+<!-- Categorias -->
+<div class="admin-section p-6 hidden" id="categoriesSection">
+<div class="flex justify-between items-center mb-6">
+<h1 class="text-2xl font-bold">Gerenciar Categorias</h1>
+<button class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700" id="addCategoryBtn">
+<i class="fas fa-plus mr-2"></i>Adicionar Categoria
+                        </button>
+</div>
+<div class="bg-white rounded-lg shadow overflow-hidden">
+<table class="w-full">
+<thead class="bg-gray-50">
+<tr>
+<th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Nome</th>
+<th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Ícone</th>
+<th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Produtos</th>
+<th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Status</th>
+<th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Ações</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-gray-200" id="categoriesTableBody">
+<!-- Categorias serão carregadas aqui -->
+</tbody>
+</table>
+</div>
+</div>
+<!-- Produtos -->
+<div class="admin-section p-6 hidden" id="productsSection">
+<div class="flex justify-between items-center mb-6">
+<h1 class="text-2xl font-bold">Gerenciar Produtos</h1>
+<button class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700" id="addProductBtn">
+<i class="fas fa-plus mr-2"></i>Adicionar Produto
+                        </button>
+</div>
+<div class="bg-white rounded-lg shadow overflow-hidden">
+<table class="w-full">
+<thead class="bg-gray-50">
+<tr>
+<th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Produto</th>
+<th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Categoria</th>
+<th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Preço</th>
+<th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Estoque</th>
+<th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Status</th>
+<th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Ações</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-gray-200" id="productsTableBody">
+<!-- Produtos serão carregados aqui -->
+</tbody>
+</table>
+</div>
+</div>
+<!-- Carrinho Admin -->
+<div class="admin-section p-6 hidden" id="cartSection">
+<h1 class="text-2xl font-bold mb-6">Carrinho Administrativo</h1>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Produtos Disponíveis -->
+<div class="lg:col-span-2">
+<div class="bg-white rounded-lg shadow p-6">
+<h2 class="text-xl font-bold mb-4">Produtos Disponíveis</h2>
+<!-- Busca de Produtos -->
+<div class="mb-4">
+<input class="w-full border border-gray-300 rounded-lg px-3 py-2" id="adminProductSearch" placeholder="Buscar produtos..." type="text"/>
+</div>
+<!-- Lista de Produtos -->
+<div class="space-y-2 max-h-96 overflow-y-auto" id="adminProductsList">
+<!-- Produtos serão carregados aqui -->
+</div>
+</div>
+</div>
+<!-- Carrinho Admin -->
+<div>
+<div class="bg-white rounded-lg shadow p-6">
+<h2 class="text-xl font-bold mb-4">Carrinho</h2>
+<!-- Itens do Carrinho -->
+<div class="space-y-3 mb-4 max-h-64 overflow-y-auto" id="adminCartItems">
+<p class="text-gray-500 text-center py-4">Carrinho vazio</p>
+</div>
+<!-- Cupom de Desconto -->
+<div class="border-t pt-4 mb-4">
+<label class="block text-sm font-medium mb-2">Cupom de Desconto</label>
+<div class="flex gap-2">
+<input class="flex-1 border border-gray-300 rounded-lg px-3 py-2 text-sm" id="adminCouponCode" placeholder="Código do cupom" type="text"/>
+<button class="bg-blue-600 text-white px-3 py-2 rounded-lg text-sm hover:bg-blue-700" id="applyCouponBtn">
+                                            Aplicar
+                                        </button>
+</div>
+<div class="hidden mt-2 p-2 bg-green-100 text-green-800 rounded text-sm" id="appliedCoupon">
+<!-- Cupom aplicado aparecerá aqui -->
+</div>
+</div>
+<!-- Tipo de Entrega -->
+<div class="border-t pt-4 mb-4">
+<label class="block text-sm font-medium mb-2">Tipo de Entrega</label>
+<div class="space-y-2">
+<label class="flex items-center">
+<input checked="" class="mr-2" name="deliveryType" type="radio" value="delivery"/>
+<span class="text-sm">🚚 Delivery (+R$ <span id="deliveryFeeDisplay">5,00</span>)</span>
+</label>
+<label class="flex items-center">
+<input class="mr-2" name="deliveryType" type="radio" value="pickup"/>
+<span class="text-sm">🏪 Retirada na Loja (Grátis)</span>
+</label>
+</div>
+</div>
+<!-- Resumo do Pedido -->
+<div class="border-t pt-4 space-y-2">
+<div class="flex justify-between text-sm">
+<span>Subtotal:</span>
+<span id="adminSubtotal">R$ 0,00</span>
+</div>
+<div class="flex justify-between text-sm" id="discountRow" style="display: none;">
+<span>Desconto:</span>
+<span class="text-green-600" id="adminDiscount">-R$ 0,00</span>
+</div>
+<div class="flex justify-between text-sm" id="deliveryRow">
+<span>Entrega:</span>
+<span id="adminDeliveryFee">R$ 5,00</span>
+</div>
+<div class="flex justify-between font-bold text-lg border-t pt-2">
+<span>Total:</span>
+<span id="adminTotal">R$ 0,00</span>
+</div>
+</div>
+<!-- Botões de Ação -->
+<div class="mt-6 space-y-2">
+<button class="w-full bg-green-600 text-white py-3 rounded-lg font-medium hover:bg-green-700 disabled:bg-gray-400" disabled="" id="adminCheckoutBtn">
+<i class="fas fa-check mr-2"></i>
+                                        Finalizar Pedido
+                                    </button>
+<button class="w-full bg-red-600 text-white py-2 rounded-lg hover:bg-red-700" id="clearAdminCartBtn">
+<i class="fas fa-trash mr-2"></i>
+                                        Limpar Carrinho
+                                    </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Cupons -->
+<div class="admin-section p-6 hidden" id="couponsSection">
+<div class="flex justify-between items-center mb-6">
+<h1 class="text-2xl font-bold">Gerenciar Cupons</h1>
+<button class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700" id="addCouponBtn">
+<i class="fas fa-plus mr-2"></i>Adicionar Cupom
+                        </button>
+</div>
+<div class="bg-white rounded-lg shadow overflow-hidden">
+<table class="w-full">
+<thead class="bg-gray-50">
+<tr>
+<th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Código</th>
+<th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Tipo</th>
+<th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Valor</th>
+<th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Validade</th>
+<th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Usos</th>
+<th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Status</th>
+<th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Ações</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-gray-200" id="couponsTableBody">
+<!-- Cupons serão carregados aqui -->
+</tbody>
+</table>
+</div>
+</div>
+<!-- Pedidos -->
+<div class="admin-section p-6 hidden" id="ordersSection">
+<h1 class="text-2xl font-bold mb-6">Gerenciar Pedidos</h1>
+<div class="bg-white rounded-lg shadow overflow-hidden">
+<table class="w-full">
+<thead class="bg-gray-50">
+<tr>
+<th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Pedido</th>
+<th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Cliente</th>
+<th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Data</th>
+<th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Total</th>
+<th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Status</th>
+<th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Ações</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-gray-200" id="ordersTableBody">
+<!-- Pedidos serão carregados aqui -->
+</tbody>
+</table>
+</div>
+</div>
+<!-- Relatórios -->
+<div class="admin-section p-6 hidden" id="reportsSection">
+<h1 class="text-2xl font-bold mb-6">Relatórios</h1>
+<!-- Filtros de Data -->
+<div class="bg-white rounded-lg shadow p-6 mb-6">
+<h2 class="text-lg font-bold mb-4">Filtros</h2>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+<div>
+<label class="block text-sm font-medium mb-1">Data Inicial</label>
+<input class="w-full border border-gray-300 rounded-lg px-3 py-2" id="reportStartDate" type="date"/>
+</div>
+<div>
+<label class="block text-sm font-medium mb-1">Data Final</label>
+<input class="w-full border border-gray-300 rounded-lg px-3 py-2" id="reportEndDate" type="date"/>
+</div>
+<div>
+<label class="block text-sm font-medium mb-1">Categoria</label>
+<select class="w-full border border-gray-300 rounded-lg px-3 py-2" id="reportCategory">
+<option value="">Todas</option>
+</select>
+</div>
+<div class="flex items-end">
+<button class="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700" id="generateReportBtn">
+                                    Gerar Relatório
+                                </button>
+</div>
+</div>
+</div>
+<!-- Resumo de Vendas -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
+<div class="bg-green-500 text-white p-6 rounded-lg">
+<div class="flex items-center justify-between">
+<div>
+<p class="text-green-100">Total de Vendas</p>
+<p class="text-2xl font-bold" id="reportTotalSales">R$ 0,00</p>
+</div>
+<i class="fas fa-dollar-sign text-3xl text-green-200"></i>
+</div>
+</div>
+<div class="bg-blue-500 text-white p-6 rounded-lg">
+<div class="flex items-center justify-between">
+<div>
+<p class="text-blue-100">Total de Pedidos</p>
+<p class="text-2xl font-bold" id="reportTotalOrders">0</p>
+</div>
+<i class="fas fa-shopping-cart text-3xl text-blue-200"></i>
+</div>
+</div>
+<div class="bg-purple-500 text-white p-6 rounded-lg">
+<div class="flex items-center justify-between">
+<div>
+<p class="text-purple-100">Produtos Vendidos</p>
+<p class="text-2xl font-bold" id="reportTotalProducts">0</p>
+</div>
+<i class="fas fa-box text-3xl text-purple-200"></i>
+</div>
+</div>
+<div class="bg-yellow-500 text-white p-6 rounded-lg">
+<div class="flex items-center justify-between">
+<div>
+<p class="text-yellow-100">Ticket Médio</p>
+<p class="text-2xl font-bold" id="reportAvgTicket">R$ 0,00</p>
+</div>
+<i class="fas fa-chart-bar text-3xl text-yellow-200"></i>
+</div>
+</div>
+</div>
+<!-- Produtos Mais Vendidos -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+<div class="bg-white rounded-lg shadow p-6">
+<h2 class="text-xl font-bold mb-4">Produtos Mais Vendidos</h2>
+<div id="topProductsReport">
+<p class="text-gray-500">Nenhum dado encontrado</p>
+</div>
+</div>
+<div class="bg-white rounded-lg shadow p-6">
+<h2 class="text-xl font-bold mb-4">Vendas por Categoria</h2>
+<div id="categorySalesReport">
+<p class="text-gray-500">Nenhum dado encontrado</p>
+</div>
+</div>
+</div>
+<!-- Relatório Detalhado -->
+<div class="bg-white rounded-lg shadow p-6">
+<div class="flex justify-between items-center mb-4">
+<h2 class="text-xl font-bold">Relatório Detalhado de Vendas</h2>
+<button class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700" id="exportReportBtn">
+<i class="fas fa-download mr-2"></i>Exportar CSV
+                            </button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full">
+<thead class="bg-gray-50">
+<tr>
+<th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Data</th>
+<th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Pedido</th>
+<th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Cliente</th>
+<th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Produtos</th>
+<th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Total</th>
+<th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-gray-200" id="detailedReportBody">
+<!-- Relatório detalhado será carregado aqui -->
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- Garçom Digital -->
+<div class="admin-section p-6 hidden" id="waiterSection">
+<h1 class="text-2xl font-bold mb-6">Sistema de Garçom Digital</h1>
+<!-- Status do Sistema -->
+<div class="bg-white rounded-lg shadow p-6 mb-6">
+<div class="flex items-center justify-between mb-4">
+<div>
+<h2 class="text-xl font-bold">Status do Sistema</h2>
+<p class="text-gray-600">Ative ou desative o modo garçom digital</p>
+</div>
+<div class="flex items-center">
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" id="waiterModeToggle" type="checkbox"/>
+<div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+<span class="ml-3 text-sm font-medium text-gray-900" id="waiterModeStatus">Desativado</span>
+</label>
+</div>
+</div>
+<div class="p-4 bg-blue-50 rounded-lg hidden" id="waiterModeInfo">
+<div class="flex items-start">
+<i class="fas fa-info-circle text-blue-500 mt-1 mr-3"></i>
+<div>
+<h3 class="font-medium text-blue-900">Modo Garçom Digital Ativado</h3>
+<p class="text-blue-700 text-sm mt-1">
+                                        Os clientes podem fazer pedidos diretamente pelo site, aplicar cupons de desconto 
+                                        e escolher entre delivery ou retirada na loja. Todos os pedidos aparecerão no painel administrativo.
+                                    </p>
+</div>
+</div>
+</div>
+</div>
+<!-- Configurações do Garçom Digital -->
+<div class="bg-white rounded-lg shadow p-6 mb-6">
+<h2 class="text-xl font-bold mb-4">Configurações do Garçom Digital</h2>
+<form class="space-y-4" id="waiterSettingsForm">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div>
+<label class="block text-sm font-medium mb-2">Taxa de Delivery (R$)</label>
+<input class="w-full border border-gray-300 rounded-lg px-3 py-2" id="waiterDeliveryFee" step="0.01" type="number" value="5.00"/>
+</div>
+<div>
+<label class="block text-sm font-medium mb-2">Frete Grátis Acima de (R$)</label>
+<input class="w-full border border-gray-300 rounded-lg px-3 py-2" id="waiterFreeShipping" step="0.01" type="number" value="50.00"/>
+</div>
+<div>
+<label class="block text-sm font-medium mb-2">Tempo de Preparo (min)</label>
+<input class="w-full border border-gray-300 rounded-lg px-3 py-2" id="waiterPrepTime" type="number" value="30"/>
+</div>
+<div>
+<label class="block text-sm font-medium mb-2">Taxa de Serviço (%)</label>
+<input class="w-full border border-gray-300 rounded-lg px-3 py-2" id="waiterServiceFee" step="0.01" type="number" value="10.00"/>
+</div>
+</div>
+<div>
+<label class="flex items-center">
+<input class="mr-2" id="waiterRequirePhone" type="checkbox"/>
+<span class="text-sm">Exigir telefone do cliente</span>
+</label>
+</div>
+<div>
+<label class="flex items-center">
+<input checked="" class="mr-2" id="waiterAllowCoupons" type="checkbox"/>
+<span class="text-sm">Permitir uso de cupons de desconto</span>
+</label>
+</div>
+<div>
+<label class="flex items-center">
+<input class="mr-2" id="waiterShowStock" type="checkbox"/>
+<span class="text-sm">Mostrar quantidade em estoque para clientes</span>
+</label>
+</div>
+<button class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700" type="submit">
+                                Salvar Configurações
+                            </button>
+</form>
+</div>
+<!-- Estatísticas do Garçom Digital -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+<div class="bg-green-500 text-white p-6 rounded-lg">
+<div class="flex items-center justify-between">
+<div>
+<p class="text-green-100">Pedidos Hoje</p>
+<p class="text-2xl font-bold" id="waiterOrdersToday">0</p>
+</div>
+<i class="fas fa-shopping-cart text-3xl text-green-200"></i>
+</div>
+</div>
+<div class="bg-blue-500 text-white p-6 rounded-lg">
+<div class="flex items-center justify-between">
+<div>
+<p class="text-blue-100">Cupons Usados</p>
+<p class="text-2xl font-bold" id="waiterCouponsUsed">0</p>
+</div>
+<i class="fas fa-ticket-alt text-3xl text-blue-200"></i>
+</div>
+</div>
+<div class="bg-purple-500 text-white p-6 rounded-lg">
+<div class="flex items-center justify-between">
+<div>
+<p class="text-purple-100">Ticket Médio</p>
+<p class="text-2xl font-bold" id="waiterAvgTicket">R$ 0</p>
+</div>
+<i class="fas fa-chart-line text-3xl text-purple-200"></i>
+</div>
+</div>
+</div>
+<!-- Pedidos em Tempo Real -->
+<div class="bg-white rounded-lg shadow p-6">
+<div class="flex justify-between items-center mb-4">
+<h2 class="text-xl font-bold">Pedidos em Tempo Real</h2>
+<button class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700" id="refreshWaiterOrders">
+<i class="fas fa-sync-alt mr-2"></i>Atualizar
+                            </button>
+</div>
+<div class="space-y-4" id="waiterOrdersList">
+<p class="text-gray-500 text-center py-8">Nenhum pedido ativo no momento</p>
+</div>
+</div>
+</div>
+<!-- Reservas -->
+<div class="admin-section p-6 hidden" id="reservationsSection">
+<div class="flex justify-between items-center mb-6">
+<h1 class="text-2xl font-bold">Gerenciar Reservas de Mesa</h1>
+<div class="flex gap-2">
+<button class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700" id="addReservationBtn">
+<i class="fas fa-plus mr-2"></i>Nova Reserva
+                            </button>
+<button class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700" id="calendarViewBtn">
+<i class="fas fa-calendar mr-2"></i>Visualização Calendário
+                            </button>
+</div>
+</div>
+<!-- Filtros de Reserva -->
+<div class="bg-white rounded-lg shadow p-4 mb-6">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+<div>
+<label class="block text-sm font-medium mb-1">Data</label>
+<input class="w-full border border-gray-300 rounded-lg px-3 py-2" id="reservationFilterDate" type="date"/>
+</div>
+<div>
+<label class="block text-sm font-medium mb-1">Status</label>
+<select class="w-full border border-gray-300 rounded-lg px-3 py-2" id="reservationFilterStatus">
+<option value="">Todos</option>
+<option value="pendente">Pendente</option>
+<option value="confirmada">Confirmada</option>
+<option value="em_andamento">Em Andamento</option>
+<option value="finalizada">Finalizada</option>
+<option value="cancelada">Cancelada</option>
+</select>
+</div>
+<div>
+<label class="block text-sm font-medium mb-1">Mesa</label>
+<select class="w-full border border-gray-300 rounded-lg px-3 py-2" id="reservationFilterTable">
+<option value="">Todas</option>
+</select>
+</div>
+<div class="flex items-end">
+<button class="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700" id="filterReservationsBtn">
+                                    Filtrar
+                                </button>
+</div>
+</div>
+</div>
+<!-- Lista de Reservas -->
+<div class="bg-white rounded-lg shadow overflow-hidden">
+<table class="w-full">
+<thead class="bg-gray-50">
+<tr>
+<th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Reserva</th>
+<th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Cliente</th>
+<th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Mesa</th>
+<th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Data/Hora</th>
+<th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Pessoas</th>
+<th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Evento</th>
+<th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Status</th>
+<th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Ações</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-gray-200" id="reservationsTableBody">
+<!-- Reservas serão carregadas aqui -->
+</tbody>
+</table>
+</div>
+</div>
+<!-- Configurações -->
+<div class="admin-section p-6 hidden" id="settingsSection">
+<h1 class="text-2xl font-bold mb-6">Configurações da Loja</h1>
+<!-- Configurações Básicas -->
+<div class="bg-white rounded-lg shadow p-6 mb-6">
+<h2 class="text-xl font-bold mb-4">Informações Básicas</h2>
+<form class="space-y-6" id="settingsForm">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div>
+<label class="block text-sm font-medium mb-2">Nome da Loja</label>
+<input class="w-full border border-gray-300 rounded-lg px-3 py-2" id="storeName" type="text" value="Loja Online"/>
+</div>
+<div>
+<label class="block text-sm font-medium mb-2">WhatsApp da Loja</label>
+<input class="w-full border border-gray-300 rounded-lg px-3 py-2" id="storeWhatsApp" type="tel" value="5511999999999"/>
+</div>
+<div>
+<label class="block text-sm font-medium mb-2">Taxa de Entrega (R$)</label>
+<input class="w-full border border-gray-300 rounded-lg px-3 py-2" id="deliveryFee" step="0.01" type="number" value="5.00"/>
+</div>
+<div>
+<label class="block text-sm font-medium mb-2">Frete Grátis Acima de (R$)</label>
+<input class="w-full border border-gray-300 rounded-lg px-3 py-2" id="freeShippingMin" step="0.01" type="number" value="50.00"/>
+</div>
+</div>
+<div>
+<label class="block text-sm font-medium mb-2">Endereço da Loja</label>
+<textarea class="w-full border border-gray-300 rounded-lg px-3 py-2" id="storeAddress" rows="3">Rua Exemplo, 123 - Centro - São Paulo, SP</textarea>
+</div>
+<button class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700" type="submit">
+                                Salvar Configurações
+                            </button>
+</form>
+</div>
+<!-- Configurações Visuais -->
+<div class="bg-white rounded-lg shadow p-6 mb-6">
+<h2 class="text-xl font-bold mb-4">Aparência do Sistema</h2>
+<form class="space-y-6" id="visualSettingsForm">
+<!-- Logotipo -->
+<div>
+<label class="block text-sm font-medium mb-2">Logotipo da Loja</label>
+<div class="space-y-3">
+<!-- Upload por Arquivo -->
+<div>
+<label class="block text-sm text-gray-600 mb-1">Upload de Arquivo</label>
+<input accept=".jpg,.jpeg,.png,.webp,.svg" class="w-full border border-gray-300 rounded-lg px-3 py-2" id="logoImageFile" type="file"/>
+<p class="text-xs text-gray-500 mt-1">Formatos aceitos: JPG, JPEG, PNG, WEBP, SVG (máx. 2MB)</p>
+</div>
+<!-- URL da Imagem -->
+<div>
+<label class="block text-sm text-gray-600 mb-1">Ou URL da Imagem</label>
+<input class="w-full border border-gray-300 rounded-lg px-3 py-2" id="logoImageUrl" placeholder="https://exemplo.com/logo.png" type="url"/>
+</div>
+<!-- Preview do Logo -->
+<div class="hidden" id="logoImagePreview">
+<label class="block text-sm text-gray-600 mb-1">Preview</label>
+<div class="flex items-center gap-4 p-4 border border-gray-300 rounded-lg bg-gray-50">
+<div class="w-16 h-16 border border-gray-300 rounded-lg overflow-hidden bg-white flex items-center justify-center">
+<img alt="Logo Preview" class="max-w-full max-h-full object-contain" id="logoImagePreviewImg" src=""/>
+</div>
+<div class="flex-1">
+<p class="font-medium">Tamanho do Logo</p>
+<div class="flex items-center gap-4 mt-2">
+<label class="flex items-center">
+<input class="mr-2" name="logoSize" type="radio" value="small"/>
+<span class="text-sm">Pequeno (32px)</span>
+</label>
+<label class="flex items-center">
+<input checked="" class="mr-2" name="logoSize" type="radio" value="medium"/>
+<span class="text-sm">Médio (48px)</span>
+</label>
+<label class="flex items-center">
+<input class="mr-2" name="logoSize" type="radio" value="large"/>
+<span class="text-sm">Grande (64px)</span>
+</label>
+</div>
+</div>
+<button class="text-red-600 hover:text-red-800" id="removeLogoImage" type="button">
+<i class="fas fa-trash"></i>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Cores do Sistema -->
+<div>
+<label class="block text-sm font-medium mb-2">Cor Principal do Sistema</label>
+<div class="grid grid-cols-4 gap-3">
+<label class="flex flex-col items-center cursor-pointer">
+<input checked="" class="sr-only peer" name="systemColor" type="radio" value="blue"/>
+<div class="w-12 h-12 bg-blue-600 rounded-lg peer-checked:ring-4 peer-checked:ring-blue-200 transition-all"></div>
+<span class="text-xs mt-1">Azul</span>
+</label>
+<label class="flex flex-col items-center cursor-pointer">
+<input class="sr-only peer" name="systemColor" type="radio" value="green"/>
+<div class="w-12 h-12 bg-green-600 rounded-lg peer-checked:ring-4 peer-checked:ring-green-200 transition-all"></div>
+<span class="text-xs mt-1">Verde</span>
+</label>
+<label class="flex flex-col items-center cursor-pointer">
+<input class="sr-only peer" name="systemColor" type="radio" value="purple"/>
+<div class="w-12 h-12 bg-purple-600 rounded-lg peer-checked:ring-4 peer-checked:ring-purple-200 transition-all"></div>
+<span class="text-xs mt-1">Roxo</span>
+</label>
+<label class="flex flex-col items-center cursor-pointer">
+<input class="sr-only peer" name="systemColor" type="radio" value="red"/>
+<div class="w-12 h-12 bg-red-600 rounded-lg peer-checked:ring-4 peer-checked:ring-red-200 transition-all"></div>
+<span class="text-xs mt-1">Vermelho</span>
+</label>
+<label class="flex flex-col items-center cursor-pointer">
+<input class="sr-only peer" name="systemColor" type="radio" value="orange"/>
+<div class="w-12 h-12 bg-orange-600 rounded-lg peer-checked:ring-4 peer-checked:ring-orange-200 transition-all"></div>
+<span class="text-xs mt-1">Laranja</span>
+</label>
+<label class="flex flex-col items-center cursor-pointer">
+<input class="sr-only peer" name="systemColor" type="radio" value="teal"/>
+<div class="w-12 h-12 bg-teal-600 rounded-lg peer-checked:ring-4 peer-checked:ring-teal-200 transition-all"></div>
+<span class="text-xs mt-1">Azul-Turquesa</span>
+</label>
+<label class="flex flex-col items-center cursor-pointer">
+<input class="sr-only peer" name="systemColor" type="radio" value="indigo"/>
+<div class="w-12 h-12 bg-indigo-600 rounded-lg peer-checked:ring-4 peer-checked:ring-indigo-200 transition-all"></div>
+<span class="text-xs mt-1">Índigo</span>
+</label>
+<label class="flex flex-col items-center cursor-pointer">
+<input class="sr-only peer" name="systemColor" type="radio" value="pink"/>
+<div class="w-12 h-12 bg-pink-600 rounded-lg peer-checked:ring-4 peer-checked:ring-pink-200 transition-all"></div>
+<span class="text-xs mt-1">Rosa</span>
+</label>
+</div>
+</div>
+<button class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700" type="submit">
+                                Salvar Aparência
+                            </button>
+</form>
+</div>
+<!-- Preview das Mudanças -->
+<div class="bg-white rounded-lg shadow p-6">
+<h2 class="text-xl font-bold mb-4">Preview das Mudanças</h2>
+<div class="border border-gray-300 rounded-lg p-4 bg-gray-50">
+<div class="bg-blue-600 text-white p-4 rounded-lg flex items-center justify-between" id="headerPreview">
+<div class="flex items-center space-x-3">
+<div class="w-8 h-8 flex items-center justify-center" id="logoPreviewContainer">
+<i class="fas fa-store text-2xl"></i>
+</div>
+<h1 class="text-xl font-bold" id="storeNamePreview">Loja Online</h1>
+</div>
+<div class="flex items-center space-x-4">
+<button class="bg-white/20 text-white px-3 py-2 rounded-lg text-sm">
+<i class="fas fa-shopping-cart mr-1"></i>
+                                        Carrinho
+                                    </button>
+<button class="bg-yellow-500 hover:bg-yellow-600 px-3 py-2 rounded-lg text-sm">
+                                        Admin
+                                    </button>
+</div>
+</div>
+<p class="text-sm text-gray-600 mt-2">Este é um preview de como ficará o cabeçalho da sua loja</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Modal Adicionar/Editar Banner -->
+<div class="fixed inset-0 bg-black/50 modal-overlay hidden z-50" id="bannerModal">
+<div class="flex items-center justify-center min-h-screen p-4">
+<div class="bg-white rounded-lg max-w-md w-full max-h-[90vh] overflow-y-auto">
+<div class="p-4 border-b">
+<div class="flex justify-between items-center">
+<h3 class="text-lg font-bold" id="bannerModalTitle">Adicionar Banner</h3>
+<button class="text-gray-500 hover:text-gray-700" id="closeBannerModal">
+<i class="fas fa-times text-xl"></i>
+</button>
+</div>
+</div>
+<form class="p-4 space-y-4" id="bannerForm">
+<div>
+<label class="block text-sm font-medium mb-1">Título do Banner *</label>
+<input class="w-full border border-gray-300 rounded-lg px-3 py-2" id="bannerTitle" required="" type="text"/>
+</div>
+<div>
+<label class="block text-sm font-medium mb-1">Subtítulo</label>
+<input class="w-full border border-gray-300 rounded-lg px-3 py-2" id="bannerSubtitle" type="text"/>
+</div>
+<div>
+<label class="block text-sm font-medium mb-1">Tipo de Fundo *</label>
+<select class="w-full border border-gray-300 rounded-lg px-3 py-2" id="bannerBackgroundType" onchange="toggleBannerBackgroundOptions()" required="">
+<option value="gradient">Gradiente</option>
+<option value="image">Imagem</option>
+</select>
+</div>
+<div id="bannerGradientOptions">
+<label class="block text-sm font-medium mb-1">Cor de Fundo *</label>
+<select class="w-full border border-gray-300 rounded-lg px-3 py-2" id="bannerBackground">
+<option value="from-purple-600 to-blue-600">Roxo para Azul</option>
+<option value="from-green-600 to-teal-600">Verde para Azul-Turquesa</option>
+<option value="from-red-600 to-pink-600">Vermelho para Rosa</option>
+<option value="from-yellow-600 to-orange-600">Amarelo para Laranja</option>
+<option value="from-indigo-600 to-purple-600">Índigo para Roxo</option>
+<option value="from-gray-800 to-gray-900">Cinza Escuro</option>
+</select>
+</div>
+<div class="hidden" id="bannerImageOptions">
+<label class="block text-sm font-medium mb-1">Imagem de Fundo</label>
+<div class="space-y-3">
+<!-- Upload por Arquivo -->
+<div>
+<label class="block text-sm text-gray-600 mb-1">Upload de Arquivo</label>
+<input accept=".jpg,.jpeg,.png,.webp" class="w-full border border-gray-300 rounded-lg px-3 py-2" id="bannerImageFile" type="file"/>
+<p class="text-xs text-gray-500 mt-1">Formatos aceitos: JPG, JPEG, PNG, WEBP (máx. 5MB)</p>
+</div>
+<!-- URL da Imagem -->
+<div>
+<label class="block text-sm text-gray-600 mb-1">Ou URL da Imagem</label>
+<input class="w-full border border-gray-300 rounded-lg px-3 py-2" id="bannerImageUrl" placeholder="https://exemplo.com/imagem.jpg" type="url"/>
+</div>
+<!-- Preview da Imagem -->
+<div class="hidden" id="bannerImagePreview">
+<label class="block text-sm text-gray-600 mb-1">Preview</label>
+<div class="w-full h-32 border border-gray-300 rounded-lg overflow-hidden">
+<img alt="Preview" class="w-full h-full object-cover" id="bannerImagePreviewImg" src=""/>
+</div>
+<button class="text-red-600 text-sm hover:text-red-800 mt-1" id="removeBannerImage" type="button">
+<i class="fas fa-trash mr-1"></i>Remover Imagem
+                                </button>
+</div>
+</div>
+</div>
+<div>
+<label class="block text-sm font-medium mb-1">Texto do Botão</label>
+<input class="w-full border border-gray-300 rounded-lg px-3 py-2" id="bannerButtonText" placeholder="Ex: Ver Produtos" type="text"/>
+</div>
+<div>
+<label class="block text-sm font-medium mb-1">Link do Botão</label>
+<input class="w-full border border-gray-300 rounded-lg px-3 py-2" id="bannerButtonLink" placeholder="Ex: #produtos" type="text"/>
+</div>
+<div>
+<label class="block text-sm font-medium mb-1">Ordem de Exibição *</label>
+<input class="w-full border border-gray-300 rounded-lg px-3 py-2" id="bannerOrder" min="1" required="" type="number" value="1"/>
+</div>
+<div>
+<label class="block text-sm font-medium mb-1">Status</label>
+<select class="w-full border border-gray-300 rounded-lg px-3 py-2" id="bannerStatus">
+<option value="ativo">Ativo</option>
+<option value="inativo">Inativo</option>
+</select>
+</div>
+<div class="flex gap-2 pt-4">
+<button class="flex-1 bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700" type="submit">
+                            Salvar
+                        </button>
+<button class="flex-1 bg-gray-300 text-gray-700 py-2 rounded-lg hover:bg-gray-400" id="cancelBannerModal" type="button">
+                            Cancelar
+                        </button>
+</div>
+</form>
+</div>
+</div>
+</div>
+<!-- Modal Adicionar/Editar Categoria -->
+<div class="fixed inset-0 bg-black/50 modal-overlay hidden z-50" id="categoryModal">
+<div class="flex items-center justify-center min-h-screen p-4">
+<div class="bg-white rounded-lg max-w-md w-full">
+<div class="p-4 border-b">
+<div class="flex justify-between items-center">
+<h3 class="text-lg font-bold" id="categoryModalTitle">Adicionar Categoria</h3>
+<button class="text-gray-500 hover:text-gray-700" id="closeCategoryModal">
+<i class="fas fa-times text-xl"></i>
+</button>
+</div>
+</div>
+<form class="p-4 space-y-4" id="categoryForm">
+<div>
+<label class="block text-sm font-medium mb-1">Nome da Categoria *</label>
+<input class="w-full border border-gray-300 rounded-lg px-3 py-2" id="categoryName" required="" type="text"/>
+</div>
+<div>
+<label class="block text-sm font-medium mb-1">Ícone *</label>
+<select class="w-full border border-gray-300 rounded-lg px-3 py-2" id="categoryIcon" required="">
+<option value="">Selecione um ícone...</option>
+<option value="fas fa-laptop">💻 Eletrônicos</option>
+<option value="fas fa-tshirt">👕 Roupas</option>
+<option value="fas fa-home">🏠 Casa</option>
+<option value="fas fa-dumbbell">🏋️ Esportes</option>
+<option value="fas fa-book">📚 Livros</option>
+<option value="fas fa-gamepad">🎮 Games</option>
+<option value="fas fa-car">🚗 Automotivo</option>
+<option value="fas fa-baby">👶 Bebês</option>
+<option value="fas fa-utensils">🍽️ Restaurante</option>
+<option value="fas fa-pizza-slice">🍕 Pizzaria</option>
+<option value="fas fa-cookie-bite">🥟 Pastelaria</option>
+<option value="fas fa-ice-cream">🍦 Sorveteria</option>
+<option value="fas fa-tools">🔨 Depósito de Construção</option>
+<option value="fas fa-store">🏪 Comércio</option>
+<option value="fas fa-shopping-cart">🛒 Supermercado</option>
+<option value="fas fa-coffee">☕ Cafeteria</option>
+<option value="fas fa-hamburger">🍔 Lanchonete</option>
+<option value="fas fa-wine-bottle">🍷 Bebidas</option>
+<option value="fas fa-seedling">🌱 Jardinagem</option>
+<option value="fas fa-pills">💊 Farmácia</option>
+<option value="fas fa-gem">💎 Bijuteria</option>
+</select>
+</div>
+<div>
+<label class="block text-sm font-medium mb-1">Status</label>
+<select class="w-full border border-gray-300 rounded-lg px-3 py-2" id="categoryStatus">
+<option value="ativo">Ativo</option>
+<option value="inativo">Inativo</option>
+</select>
+</div>
+<!-- Configurações de Campos de Produto -->
+<div class="border-t pt-4">
+<h4 class="font-medium mb-3">Campos Disponíveis para Produtos desta Categoria</h4>
+<div class="space-y-2">
+<label class="flex items-center">
+<input class="mr-2" id="categoryEnableSize" type="checkbox"/>
+<span class="text-sm">Tamanho (P, M, G, GG, etc.)</span>
+</label>
+<label class="flex items-center">
+<input class="mr-2" id="categoryEnableWeight" type="checkbox"/>
+<span class="text-sm">Peso (Kg)</span>
+</label>
+<label class="flex items-center">
+<input class="mr-2" id="categoryEnableLength" type="checkbox"/>
+<span class="text-sm">Medida (Metro)</span>
+</label>
+<label class="flex items-center">
+<input class="mr-2" id="categoryEnableColor" type="checkbox"/>
+<span class="text-sm">Cor</span>
+</label>
+<label class="flex items-center">
+<input checked="" class="mr-2" id="categoryEnableImage" type="checkbox"/>
+<span class="text-sm">Upload de Imagem</span>
+</label>
+<label class="flex items-center">
+<input class="mr-2" id="categoryEnableReservation" type="checkbox"/>
+<span class="text-sm">🍽️ Sistema de Reserva de Mesa</span>
+</label>
+</div>
+<!-- Configurações de Reserva -->
+<div class="hidden mt-4 p-4 bg-blue-50 rounded-lg border" id="reservationSettings">
+<h5 class="font-medium text-blue-900 mb-3">⚙️ Configurações de Reserva</h5>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div>
+<label class="block text-sm font-medium mb-1">Capacidade Mínima</label>
+<input class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm" id="categoryMinCapacity" min="1" type="number" value="1"/>
+</div>
+<div>
+<label class="block text-sm font-medium mb-1">Capacidade Máxima</label>
+<input class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm" id="categoryMaxCapacity" min="1" type="number" value="10"/>
+</div>
+<div>
+<label class="block text-sm font-medium mb-1">Horário de Abertura</label>
+<input class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm" id="categoryOpenTime" type="time" value="08:00"/>
+</div>
+<div>
+<label class="block text-sm font-medium mb-1">Horário de Fechamento</label>
+<input class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm" id="categoryCloseTime" type="time" value="22:00"/>
+</div>
+</div>
+<div class="mt-4">
+<label class="block text-sm font-medium mb-2">Tipos de Evento Disponíveis</label>
+<div class="grid grid-cols-2 gap-2">
+<label class="flex items-center">
+<input class="mr-2" name="categoryEventTypes" type="checkbox" value="Jantar Romântico"/>
+<span class="text-sm">💕 Jantar Romântico</span>
+</label>
+<label class="flex items-center">
+<input class="mr-2" name="categoryEventTypes" type="checkbox" value="Aniversário"/>
+<span class="text-sm">🎂 Aniversário</span>
+</label>
+<label class="flex items-center">
+<input class="mr-2" name="categoryEventTypes" type="checkbox" value="Reunião de Negócios"/>
+<span class="text-sm">💼 Reunião de Negócios</span>
+</label>
+<label class="flex items-center">
+<input class="mr-2" name="categoryEventTypes" type="checkbox" value="Encontro Familiar"/>
+<span class="text-sm">👨‍👩‍👧‍👦 Encontro Familiar</span>
+</label>
+<label class="flex items-center">
+<input class="mr-2" name="categoryEventTypes" type="checkbox" value="Comemoração"/>
+<span class="text-sm">🎉 Comemoração</span>
+</label>
+<label class="flex items-center">
+<input class="mr-2" name="categoryEventTypes" type="checkbox" value="Almoço de Trabalho"/>
+<span class="text-sm">🍽️ Almoço de Trabalho</span>
+</label>
+</div>
+<input class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm mt-2" id="categoryCustomEventTypes" placeholder="Outros tipos (separados por vírgula)" type="text"/>
+</div>
+<div class="mt-4">
+<label class="flex items-center">
+<input class="mr-2" id="categoryRequireAdvance" type="checkbox"/>
+<span class="text-sm">Exigir reserva com antecedência mínima</span>
+</label>
+<div class="hidden mt-2 ml-6" id="advanceTimeSettings">
+<select class="border border-gray-300 rounded-lg px-3 py-2 text-sm" id="categoryAdvanceTime">
+<option value="1">1 hora</option>
+<option value="2">2 horas</option>
+<option value="4">4 horas</option>
+<option value="12">12 horas</option>
+<option selected="" value="24">24 horas</option>
+<option value="48">48 horas</option>
+</select>
+</div>
+</div>
+</div>
+</div>
+<div class="flex gap-2 pt-4">
+<button class="flex-1 bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700" type="submit">
+                            Salvar
+                        </button>
+<button class="flex-1 bg-gray-300 text-gray-700 py-2 rounded-lg hover:bg-gray-400" id="cancelCategoryModal" type="button">
+                            Cancelar
+                        </button>
+</div>
+</form>
+</div>
+</div>
+</div>
+<!-- Modal Adicionar/Editar Cupom -->
+<div class="fixed inset-0 bg-black/50 modal-overlay hidden z-50" id="couponModal">
+<div class="flex items-center justify-center min-h-screen p-4">
+<div class="bg-white rounded-lg max-w-md w-full">
+<div class="p-4 border-b">
+<div class="flex justify-between items-center">
+<h3 class="text-lg font-bold" id="couponModalTitle">Adicionar Cupom</h3>
+<button class="text-gray-500 hover:text-gray-700" id="closeCouponModal">
+<i class="fas fa-times text-xl"></i>
+</button>
+</div>
+</div>
+<form class="p-4 space-y-4" id="couponForm">
+<div>
+<label class="block text-sm font-medium mb-1">Código do Cupom *</label>
+<input class="w-full border border-gray-300 rounded-lg px-3 py-2" id="couponCode" placeholder="Ex: DESCONTO10" required="" type="text"/>
+</div>
+<div>
+<label class="block text-sm font-medium mb-1">Tipo de Desconto *</label>
+<select class="w-full border border-gray-300 rounded-lg px-3 py-2" id="couponType" required="">
+<option value="">Selecione...</option>
+<option value="percentage">Percentual (%)</option>
+<option value="fixed">Valor Fixo (R$)</option>
+</select>
+</div>
+<div>
+<label class="block text-sm font-medium mb-1">Valor do Desconto *</label>
+<input class="w-full border border-gray-300 rounded-lg px-3 py-2" id="couponValue" placeholder="Ex: 10 ou 15.50" required="" step="0.01" type="number"/>
+</div>
+<div>
+<label class="block text-sm font-medium mb-1">Valor Mínimo do Pedido</label>
+<input class="w-full border border-gray-300 rounded-lg px-3 py-2" id="couponMinValue" placeholder="Ex: 50.00" step="0.01" type="number"/>
+</div>
+<div>
+<label class="block text-sm font-medium mb-1">Data de Validade</label>
+<input class="w-full border border-gray-300 rounded-lg px-3 py-2" id="couponExpiry" type="date"/>
+</div>
+<div>
+<label class="block text-sm font-medium mb-1">Limite de Usos</label>
+<input class="w-full border border-gray-300 rounded-lg px-3 py-2" id="couponUsageLimit" placeholder="0 = ilimitado" type="number"/>
+</div>
+<div>
+<label class="block text-sm font-medium mb-1">Status</label>
+<select class="w-full border border-gray-300 rounded-lg px-3 py-2" id="couponStatus">
+<option value="ativo">Ativo</option>
+<option value="inativo">Inativo</option>
+</select>
+</div>
+<div class="flex gap-2 pt-4">
+<button class="flex-1 bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700" type="submit">
+                            Salvar
+                        </button>
+<button class="flex-1 bg-gray-300 text-gray-700 py-2 rounded-lg hover:bg-gray-400" id="cancelCouponModal" type="button">
+                            Cancelar
+                        </button>
+</div>
+</form>
+</div>
+</div>
+</div>
+<!-- Modal Checkout Admin -->
+<div class="fixed inset-0 bg-black/50 modal-overlay hidden z-50" id="adminCheckoutModal">
+<div class="flex items-center justify-center min-h-screen p-4">
+<div class="bg-white rounded-lg max-w-md w-full max-h-[90vh] overflow-y-auto">
+<div class="p-4 border-b">
+<div class="flex justify-between items-center">
+<h3 class="text-lg font-bold">Finalizar Pedido</h3>
+<button class="text-gray-500 hover:text-gray-700" id="closeAdminCheckoutModal">
+<i class="fas fa-times text-xl"></i>
+</button>
+</div>
+</div>
+<form class="p-4 space-y-4" id="adminCheckoutForm">
+<div>
+<label class="block text-sm font-medium mb-1">Nome do Cliente *</label>
+<input class="w-full border border-gray-300 rounded-lg px-3 py-2" id="adminCustomerName" required="" type="text"/>
+</div>
+<div>
+<label class="block text-sm font-medium mb-1">WhatsApp *</label>
+<input class="w-full border border-gray-300 rounded-lg px-3 py-2" id="adminCustomerPhone" placeholder="(11) 99999-9999" required="" type="tel"/>
+</div>
+<div id="adminAddressField">
+<label class="block text-sm font-medium mb-1">Endereço de Entrega *</label>
+<textarea class="w-full border border-gray-300 rounded-lg px-3 py-2" id="adminCustomerAddress" placeholder="Rua, número, bairro, cidade, CEP" required="" rows="3"></textarea>
+</div>
+<div>
+<label class="block text-sm font-medium mb-1">Forma de Pagamento *</label>
+<select class="w-full border border-gray-300 rounded-lg px-3 py-2" id="adminPaymentMethod" required="">
+<option value="">Selecione...</option>
+<option value="pix">PIX</option>
+<option value="dinheiro">Dinheiro</option>
+<option value="cartao">Cartão</option>
+</select>
+</div>
+<div>
+<label class="block text-sm font-medium mb-1">Observações</label>
+<textarea class="w-full border border-gray-300 rounded-lg px-3 py-2" id="adminOrderNotes" placeholder="Observações especiais..." rows="2"></textarea>
+</div>
+<div class="border-t pt-4">
+<div class="space-y-2 mb-4">
+<div class="flex justify-between text-sm">
+<span>Subtotal:</span>
+<span id="adminCheckoutSubtotal">R$ 0,00</span>
+</div>
+<div class="flex justify-between text-sm" id="adminCheckoutDiscountRow" style="display: none;">
+<span>Desconto:</span>
+<span class="text-green-600" id="adminCheckoutDiscount">-R$ 0,00</span>
+</div>
+<div class="flex justify-between text-sm" id="adminCheckoutDeliveryRow">
+<span>Entrega:</span>
+<span id="adminCheckoutDeliveryFee">R$ 5,00</span>
+</div>
+<div class="flex justify-between font-bold text-lg border-t pt-2">
+<span>Total:</span>
+<span id="adminCheckoutTotal">R$ 0,00</span>
+</div>
+</div>
+<button class="w-full bg-green-600 text-white py-3 rounded-lg font-medium hover:bg-green-700" type="submit">
+<i class="fas fa-check mr-2"></i>
+                            Confirmar Pedido
+                        </button>
+</div>
+</form>
+</div>
+</div>
+</div>
+<!-- Modal Adicionar/Editar Reserva -->
+<div class="fixed inset-0 bg-black/50 modal-overlay hidden z-50" id="reservationModal">
+<div class="flex items-center justify-center min-h-screen p-4">
+<div class="bg-white rounded-lg max-w-md w-full max-h-[90vh] overflow-y-auto">
+<div class="p-4 border-b">
+<div class="flex justify-between items-center">
+<h3 class="text-lg font-bold" id="reservationModalTitle">Nova Reserva</h3>
+<button class="text-gray-500 hover:text-gray-700" id="closeReservationModal">
+<i class="fas fa-times text-xl"></i>
+</button>
+</div>
+</div>
+<form class="p-4 space-y-4" id="reservationForm">
+<!-- Informações do Cliente -->
+<div class="border-b pb-4">
+<h4 class="font-medium mb-3 text-blue-900">👤 Informações do Cliente</h4>
+<div class="space-y-3">
+<div>
+<label class="block text-sm font-medium mb-1">Nome Completo *</label>
+<input class="w-full border border-gray-300 rounded-lg px-3 py-2" id="reservationCustomerName" required="" type="text"/>
+</div>
+<div>
+<label class="block text-sm font-medium mb-1">Telefone/WhatsApp *</label>
+<input class="w-full border border-gray-300 rounded-lg px-3 py-2" id="reservationCustomerPhone" placeholder="(11) 99999-9999" required="" type="tel"/>
+</div>
+<div>
+<label class="block text-sm font-medium mb-1">E-mail</label>
+<input class="w-full border border-gray-300 rounded-lg px-3 py-2" id="reservationCustomerEmail" type="email"/>
+</div>
+</div>
+</div>
+<!-- Detalhes da Reserva -->
+<div class="border-b pb-4">
+<h4 class="font-medium mb-3 text-blue-900">🍽️ Detalhes da Reserva</h4>
+<div class="space-y-3">
+<div>
+<label class="block text-sm font-medium mb-1">Mesa *</label>
+<select class="w-full border border-gray-300 rounded-lg px-3 py-2" id="reservationTable" required="">
+<option value="">Selecione uma mesa...</option>
+</select>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<div>
+<label class="block text-sm font-medium mb-1">Data *</label>
+<input class="w-full border border-gray-300 rounded-lg px-3 py-2" id="reservationDate" required="" type="date"/>
+</div>
+<div>
+<label class="block text-sm font-medium mb-1">Horário *</label>
+<input class="w-full border border-gray-300 rounded-lg px-3 py-2" id="reservationTime" required="" type="time"/>
+</div>
+</div>
+<div>
+<label class="block text-sm font-medium mb-1">Número de Pessoas *</label>
+<input class="w-full border border-gray-300 rounded-lg px-3 py-2" id="reservationPeople" max="20" min="1" required="" type="number"/>
+</div>
+<div>
+<label class="block text-sm font-medium mb-1">Tipo de Evento *</label>
+<select class="w-full border border-gray-300 rounded-lg px-3 py-2" id="reservationEventType" required="">
+<option value="">Selecione o tipo...</option>
+<option value="Jantar Romântico">💕 Jantar Romântico</option>
+<option value="Aniversário">🎂 Aniversário</option>
+<option value="Reunião de Negócios">💼 Reunião de Negócios</option>
+<option value="Encontro Familiar">👨‍👩‍👧‍👦 Encontro Familiar</option>
+<option value="Comemoração">🎉 Comemoração</option>
+<option value="Almoço de Trabalho">🍽️ Almoço de Trabalho</option>
+<option value="Outro">Outro</option>
+</select>
+</div>
+<div class="hidden" id="customEventTypeField">
+<label class="block text-sm font-medium mb-1">Especifique o Evento</label>
+<input class="w-full border border-gray-300 rounded-lg px-3 py-2" id="reservationCustomEventType" placeholder="Descreva o tipo de evento" type="text"/>
+</div>
+</div>
+</div>
+<!-- Observações e Preferências -->
+<div class="border-b pb-4">
+<h4 class="font-medium mb-3 text-blue-900">📝 Observações e Preferências</h4>
+<div class="space-y-3">
+<div>
+<label class="block text-sm font-medium mb-1">Observações Especiais</label>
+<textarea class="w-full border border-gray-300 rounded-lg px-3 py-2" id="reservationNotes" placeholder="Alergias, preferências alimentares, decoração especial, etc." rows="3"></textarea>
+</div>
+<div class="space-y-2">
+<label class="flex items-center">
+<input class="mr-2" id="reservationHighChair" type="checkbox"/>
+<span class="text-sm">👶 Cadeirinha para bebê</span>
+</label>
+<label class="flex items-center">
+<input class="mr-2" id="reservationAccessible" type="checkbox"/>
+<span class="text-sm">♿ Mesa acessível</span>
+</label>
+<label class="flex items-center">
+<input class="mr-2" id="reservationQuiet" type="checkbox"/>
+<span class="text-sm">🤫 Ambiente mais reservado</span>
+</label>
+<label class="flex items-center">
+<input class="mr-2" id="reservationDecoration" type="checkbox"/>
+<span class="text-sm">🎈 Decoração especial</span>
+</label>
+</div>
+</div>
+</div>
+<!-- Status da Reserva -->
+<div>
+<h4 class="font-medium mb-3 text-blue-900">📊 Status</h4>
+<div>
+<label class="block text-sm font-medium mb-1">Status da Reserva</label>
+<select class="w-full border border-gray-300 rounded-lg px-3 py-2" id="reservationStatus">
+<option value="pendente">⏳ Pendente</option>
+<option value="confirmada">✅ Confirmada</option>
+<option value="em_andamento">🍽️ Em Andamento</option>
+<option value="finalizada">✨ Finalizada</option>
+<option value="cancelada">❌ Cancelada</option>
+</select>
+</div>
+</div>
+<div class="flex gap-2 pt-4">
+<button class="flex-1 bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700" type="submit">
+<i class="fas fa-save mr-2"></i>Salvar Reserva
+                        </button>
+<button class="flex-1 bg-gray-300 text-gray-700 py-2 rounded-lg hover:bg-gray-400" id="cancelReservationModal" type="button">
+                            Cancelar
+                        </button>
+</div>
+</form>
+</div>
+</div>
+</div>
+<!-- Modal Adicionar/Editar Produto -->
+<div class="fixed inset-0 bg-black/50 modal-overlay hidden z-50" id="productModal">
+<div class="flex items-center justify-center min-h-screen p-4">
+<div class="bg-white rounded-lg max-w-md w-full max-h-[90vh] overflow-y-auto">
+<div class="p-4 border-b">
+<div class="flex justify-between items-center">
+<h3 class="text-lg font-bold" id="productModalTitle">Adicionar Produto</h3>
+<button class="text-gray-500 hover:text-gray-700" id="closeProductModal">
+<i class="fas fa-times text-xl"></i>
+</button>
+</div>
+</div>
+<form class="p-4 space-y-4" id="productForm">
+<div>
+<label class="block text-sm font-medium mb-1">Nome do Produto *</label>
+<input class="w-full border border-gray-300 rounded-lg px-3 py-2" id="productName" required="" type="text"/>
+</div>
+<div>
+<label class="block text-sm font-medium mb-1">Categoria *</label>
+<select class="w-full border border-gray-300 rounded-lg px-3 py-2" id="productCategory" required="">
+<option value="">Selecione...</option>
+<option value="eletronicos">Eletrônicos</option>
+<option value="roupas">Roupas</option>
+<option value="casa">Casa</option>
+<option value="esportes">Esportes</option>
+</select>
+</div>
+<div>
+<label class="block text-sm font-medium mb-1">Preço (R$) *</label>
+<input class="w-full border border-gray-300 rounded-lg px-3 py-2" id="productPrice" required="" step="0.01" type="number"/>
+</div>
+<div>
+<label class="block text-sm font-medium mb-1">Estoque *</label>
+<input class="w-full border border-gray-300 rounded-lg px-3 py-2" id="productStock" required="" type="number"/>
+</div>
+<div>
+<label class="block text-sm font-medium mb-1">Descrição</label>
+<textarea class="w-full border border-gray-300 rounded-lg px-3 py-2" id="productDescription" rows="3"></textarea>
+</div>
+<!-- Campos Condicionais baseados na Categoria -->
+<div class="hidden" id="productSizeField">
+<label class="block text-sm font-medium mb-1">Tamanhos Disponíveis</label>
+<div class="grid grid-cols-4 gap-2">
+<label class="flex items-center">
+<input class="mr-1" name="productSizes" type="checkbox" value="PP"/>
+<span class="text-sm">PP</span>
+</label>
+<label class="flex items-center">
+<input class="mr-1" name="productSizes" type="checkbox" value="P"/>
+<span class="text-sm">P</span>
+</label>
+<label class="flex items-center">
+<input class="mr-1" name="productSizes" type="checkbox" value="M"/>
+<span class="text-sm">M</span>
+</label>
+<label class="flex items-center">
+<input class="mr-1" name="productSizes" type="checkbox" value="G"/>
+<span class="text-sm">G</span>
+</label>
+<label class="flex items-center">
+<input class="mr-1" name="productSizes" type="checkbox" value="GG"/>
+<span class="text-sm">GG</span>
+</label>
+<label class="flex items-center">
+<input class="mr-1" name="productSizes" type="checkbox" value="XG"/>
+<span class="text-sm">XG</span>
+</label>
+<label class="flex items-center">
+<input class="mr-1" name="productSizes" type="checkbox" value="XXG"/>
+<span class="text-sm">XXG</span>
+</label>
+</div>
+<input class="w-full border border-gray-300 rounded-lg px-3 py-2 mt-2" id="productCustomSizes" placeholder="Outros tamanhos (separados por vírgula)" type="text"/>
+</div>
+<div class="hidden" id="productWeightField">
+<label class="block text-sm font-medium mb-1">Peso (Kg)</label>
+<input class="w-full border border-gray-300 rounded-lg px-3 py-2" id="productWeight" placeholder="Ex: 1.5" step="0.001" type="number"/>
+</div>
+<div class="hidden" id="productLengthField">
+<label class="block text-sm font-medium mb-1">Medida (Metro)</label>
+<input class="w-full border border-gray-300 rounded-lg px-3 py-2" id="productLength" placeholder="Ex: 2.5" step="0.01" type="number"/>
+</div>
+<div class="hidden" id="productColorField">
+<label class="block text-sm font-medium mb-1">Cores Disponíveis</label>
+<div class="grid grid-cols-3 gap-2 mb-2">
+<label class="flex items-center">
+<input class="mr-1" name="productColors" type="checkbox" value="Branco"/>
+<span class="text-sm">Branco</span>
+</label>
+<label class="flex items-center">
+<input class="mr-1" name="productColors" type="checkbox" value="Preto"/>
+<span class="text-sm">Preto</span>
+</label>
+<label class="flex items-center">
+<input class="mr-1" name="productColors" type="checkbox" value="Azul"/>
+<span class="text-sm">Azul</span>
+</label>
+<label class="flex items-center">
+<input class="mr-1" name="productColors" type="checkbox" value="Vermelho"/>
+<span class="text-sm">Vermelho</span>
+</label>
+<label class="flex items-center">
+<input class="mr-1" name="productColors" type="checkbox" value="Verde"/>
+<span class="text-sm">Verde</span>
+</label>
+<label class="flex items-center">
+<input class="mr-1" name="productColors" type="checkbox" value="Amarelo"/>
+<span class="text-sm">Amarelo</span>
+</label>
+<label class="flex items-center">
+<input class="mr-1" name="productColors" type="checkbox" value="Rosa"/>
+<span class="text-sm">Rosa</span>
+</label>
+<label class="flex items-center">
+<input class="mr-1" name="productColors" type="checkbox" value="Cinza"/>
+<span class="text-sm">Cinza</span>
+</label>
+<label class="flex items-center">
+<input class="mr-1" name="productColors" type="checkbox" value="Marrom"/>
+<span class="text-sm">Marrom</span>
+</label>
+</div>
+<input class="w-full border border-gray-300 rounded-lg px-3 py-2" id="productCustomColors" placeholder="Outras cores (separadas por vírgula)" type="text"/>
+</div>
+<div id="productImageField">
+<label class="block text-sm font-medium mb-1">Imagem do Produto</label>
+<div class="space-y-3">
+<!-- Upload por Arquivo -->
+<div>
+<label class="block text-sm text-gray-600 mb-1">Upload de Arquivo</label>
+<input accept=".jpg,.jpeg,.png,.webp" class="w-full border border-gray-300 rounded-lg px-3 py-2" id="productImageFile" type="file"/>
+<p class="text-xs text-gray-500 mt-1">Formatos aceitos: JPG, JPEG, PNG, WEBP (máx. 5MB)</p>
+</div>
+<!-- URL da Imagem -->
+<div>
+<label class="block text-sm text-gray-600 mb-1">Ou URL da Imagem</label>
+<input class="w-full border border-gray-300 rounded-lg px-3 py-2" id="productImageUrl" placeholder="https://exemplo.com/imagem.jpg" type="url"/>
+</div>
+<!-- Preview da Imagem -->
+<div class="hidden" id="productImagePreview">
+<label class="block text-sm text-gray-600 mb-1">Preview</label>
+<div class="w-32 h-32 border border-gray-300 rounded-lg overflow-hidden">
+<img alt="Preview" class="w-full h-full object-cover" id="productImagePreviewImg" src=""/>
+</div>
+<button class="text-red-600 text-sm hover:text-red-800 mt-1" id="removeProductImage" type="button">
+<i class="fas fa-trash mr-1"></i>Remover Imagem
+                                </button>
+</div>
+</div>
+</div>
+<div>
+<label class="block text-sm font-medium mb-1">Preço Original (para ofertas)</label>
+<input class="w-full border border-gray-300 rounded-lg px-3 py-2" id="productOriginalPrice" placeholder="Deixe vazio se não for oferta" step="0.01" type="number"/>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<label class="flex items-center">
+<input class="mr-2" id="productFeatured" type="checkbox"/>
+<span class="text-sm">⭐ Produto em Destaque</span>
+</label>
+</div>
+<div>
+<label class="flex items-center">
+<input class="mr-2" id="productOnSale" type="checkbox"/>
+<span class="text-sm">🔥 Produto em Oferta</span>
+</label>
+</div>
+</div>
+<div>
+<label class="block text-sm font-medium mb-1">Status</label>
+<select class="w-full border border-gray-300 rounded-lg px-3 py-2" id="productStatus">
+<option value="ativo">Ativo</option>
+<option value="inativo">Inativo</option>
+</select>
+</div>
+<div class="flex gap-2 pt-4">
+<button class="flex-1 bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700" type="submit">
+                            Salvar
+                        </button>
+<button class="flex-1 bg-gray-300 text-gray-700 py-2 rounded-lg hover:bg-gray-400" id="cancelProductModal" type="button">
+                            Cancelar
+                        </button>
+</div>
+</form>
+</div>
+</div>
+</div>
+<!-- Rodapé -->
+<footer class="bg-gray-900 text-white py-8 mt-12">
+<div class="container mx-auto px-4">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Informações da Loja -->
+<div>
+<h3 class="text-lg font-bold mb-4" id="footerStoreName">Loja Online</h3>
+<p class="text-gray-300 text-sm mb-2" id="footerStoreAddress">Rua Exemplo, 123 - Centro - Fortaleza, CE</p>
+<p class="text-gray-300 text-sm">
+<i class="fab fa-whatsapp mr-2"></i>
+<span id="footerStorePhone">(85) 99999-9999</span>
+</p>
+</div>
+<!-- Links Rápidos -->
+<div>
+<h3 class="text-lg font-bold mb-4">Links Rápidos</h3>
+<ul class="space-y-2 text-sm">
+<li><a class="text-gray-300 hover:text-white transition-colors" href="#produtos">Produtos</a></li>
+<li><a class="text-gray-300 hover:text-white transition-colors" href="#ofertas">Ofertas</a></li>
+<li><a class="text-gray-300 hover:text-white transition-colors" href="#contato">Contato</a></li>
+<li><button class="text-gray-300 hover:text-white transition-colors" onclick="openCartModal()">Carrinho</button></li>
+</ul>
+</div>
+<!-- Desenvolvedor -->
+<div>
+<h3 class="text-lg font-bold mb-4">Sistema Desenvolvido por</h3>
+<div class="text-sm">
+<p class="text-gray-300 mb-3">
+<strong class="text-white">Eng. Software</strong><br/>
+                            Soluções digitais para seu negócio
+                        </p>
+<div class="flex flex-wrap gap-3">
+<a class="inline-flex items-center px-3 py-1 bg-blue-600 hover:bg-blue-700 rounded-full text-xs transition-colors" href="https://engsoftwaree.netlify.app/?fbclid=PAZXh0bgNhZW0CMTEAAacCNPlbrjcVLemwyyHT-bXD0telaD65LrU0x6brmRW6CP-PICpX84SlVB4x4g_aem_HV2kt-OgFEzxcT21qPpUFg" rel="noopener" target="_blank">
+<i class="fas fa-globe mr-1"></i>
+                                Site
+                            </a>
+<a class="inline-flex items-center px-3 py-1 bg-pink-600 hover:bg-pink-700 rounded-full text-xs transition-colors" href="https://www.instagram.com/programadorfabricio/" rel="noopener" target="_blank">
+<i class="fab fa-instagram mr-1"></i>
+                                Instagram
+                            </a>
+<a class="inline-flex items-center px-3 py-1 bg-green-600 hover:bg-green-700 rounded-full text-xs transition-colors" href="https://cbl.link/d98TUoX" rel="noopener" target="_blank">
+<i class="fab fa-whatsapp mr-1"></i>
+                                WhatsApp
+                            </a>
+</div>
+</div>
+</div>
+</div>
+<!-- Copyright -->
+<div class="border-t border-gray-700 mt-8 pt-6 text-center">
+<p class="text-gray-400 text-sm">
+                    © 2025 <span id="footerCopyright">Loja Online</span>. Todos os direitos reservados. 
+                    Sistema desenvolvido por <a class="text-blue-400 hover:text-blue-300" href="https://engsoftwaree.netlify.app/?fbclid=PAZXh0bgNhZW0CMTEAAacCNPlbrjcVLemwyyHT-bXD0telaD65LrU0x6brmRW6CP-PICpX84SlVB4x4g_aem_HV2kt-OgFEzxcT21qPpUFg" rel="noopener" target="_blank">Eng Software</a>
+</p>
+</div>
+</div>
+</footer>
+<!-- Notificações -->
+<div class="fixed top-4 right-4 z-50 space-y-2" id="notifications">
+<!-- Notificações aparecerão aqui -->
+</div>
+<script src="script.js"></script>
+<script src="script.admin.js"></script></body>
+</html>

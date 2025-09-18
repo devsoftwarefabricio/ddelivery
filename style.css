@@ -1,0 +1,24 @@
+
+        .product-card:hover { transform: translateY(-2px); }
+        .smooth-transition { transition: all 0.3s ease; }
+        .modal-overlay { backdrop-filter: blur(4px); }
+        .cart-badge { animation: pulse 2s infinite; }
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+    
+
+
+/* ===== Ajustes automáticos aplicados =====
+   - Ocultar botões laterais do banner (#prevBanner, #nextBanner)
+   - Garantir que o botão Admin fique invisível até ser revelado por 5 cliques no logotipo
+*/
+#prevBanner, #nextBanner {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+}
+/* Garante que o adminBtn esteja escondido por default (caso o HTML/CSS mudem) */
+#adminBtn[aria-hidden="true"], #adminBtn.hidden {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+}
